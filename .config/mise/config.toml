@@ -21,6 +21,14 @@ variants = [
   { default = true, target = "{{ config_root }}/opencode.jsonc" },
 ]
 
+# dotfiles owns OpenCode CLI presentation keys ($schema, theme); the merge
+# preserves every other CLI setting and may create cli.json, never opencode.jsonc.
+# Declared here, not as a group edit: group edit sources resolve against the
+# process directory, which breaks from the repository root on mise 2026.12.6.
+[dotfiles."~/.config/opencode/cli.json/dotfiles"]
+source = "../../packages/opencode/.config/opencode/cli.json"
+merge = true
+
 # Deploy tool defaults globally; keep provisioning and machine overrides separate.
 [dotfiles."~/.config/mise/conf.d/10-dotfiles-tools.toml"]
 source = "global/tools.toml"
@@ -125,11 +133,10 @@ manifest = "git"
 [dotfile_groups.opencode]
 root = "opencode"
 manifest = "git"
-exclude = ["*.example"]
-
-# CLI preferences are separate from server settings, providers, and credentials.
-[dotfile_groups.opencode.entries]
-"~/.config/opencode/cli.json" = { mode = "template" }
+# The walk deploys nothing today: cli.json is owned by the [dotfiles] merge
+# above, and a global opencode.json(c) is never deployed here — dotagents owns
+# that file's behavioral keys through its own reviewed placement route.
+exclude = ["*.example", "cli.json", "opencode.jsonc", "opencode.json"]
 
 [dotfile_groups.pnpm]
 root = "pnpm"

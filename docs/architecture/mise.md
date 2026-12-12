@@ -64,6 +64,43 @@ Select Omarchy once in Herdr's theme picker (or run
 rewrite preferences or reselect the theme. This bridge can be retired when the
 installed Omarchy provides its native Herdr desktop integration.
 
+### Agent presentation and behavior
+
+Dotfiles owns harness executable installation and presentation: themes, colors,
+layout, and presentation-only interface preferences. The separate dotagents
+project owns agent behavior such as plugins, MCP declarations, instructions,
+skills, agents, commands, models/providers, permissions, and behavioral hooks.
+Classify settings by effect rather than filename; a CLI file may contain both.
+Presentation-only plugins and mixed UI/execution extensions need an explicit
+ownership decision before deployment.
+
+The tracked OpenCode `cli.json` supplies the presentation keys dotfiles owns —
+`$schema` and `theme` — through a platform-neutral merge edit that preserves
+every other CLI setting and may create `cli.json` when absent. The package walk
+excludes `cli.json`, the behavioral `opencode.jsonc.example`, and any
+`opencode.json(c)`, so dotfiles never creates a global `opencode.jsonc`; the
+dotagents project's opt-in placement route owns that file's behavioral keys.
+Tool installation and that undeployed example do not establish ownership of an
+existing private global OpenCode configuration. The checkout-local workspace
+scaffold is separate repository-maintenance context.
+
+Mise's [partial-file edits](https://mise.jdx.dev/dotfiles/edits.html) allow
+`merge = true` to manage selected structured keys while preserving unrelated
+settings. Isolated tests with mise 2026.12.2 on Linux verified recursive JSON
+merges, JSONC comment preservation, idempotency, missing-only defaults, and
+sequential disjoint edits from two repositories. Isolated tests also cover the
+`cli.json` template-to-merge transition: unrelated settings survive, re-apply is
+idempotent, and an explicit prune does not remove the merged file. Arrays are
+replaced rather than appended; assign each array one owner. Removing a
+declaration or running unapply does not remove merged keys.
+
+Partial-key management is enabled for `cli.json` only; the global
+`opencode.json(c)` stays outside this repository's deployment. Keep key
+ownership non-overlapping between the two projects. Separate runs do not detect
+overlapping ownership, and an ordinary template apply can erase the other
+owner's keys even without `--force`. Do not run competing writers concurrently
+or treat these placement tests as harness-loading verification.
+
 ## Shared and Platform Composition
 
 ```text
