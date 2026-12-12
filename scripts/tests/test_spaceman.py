@@ -36,7 +36,11 @@ class SpacemanDeclarationTests(unittest.TestCase):
             "version = 1", "[settings]", "hud = true",
             'hud_style = "icons"', 'update_channel = "dev"',
             'mouse_follows_focus = "window"', "[settings.gaps]",
-            "inner = 6", "top = 6", "bottom = 6", "left = 6", "right = 6",
+             "inner = 6", "top = 6", "bottom = 6", "left = 6", "right = 6",
+             "[labs]", "focus_border = true", "dim_inactive_displays = true",
+             "focus_follows_mouse = true", "window_overlay = true",
+             "scratchpad = true", "command_tab = true", "activity = true",
+             "swipe_scrub = true",
         ])
 
 

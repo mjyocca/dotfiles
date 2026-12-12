@@ -168,13 +168,15 @@ live edits, deploy just that file:
 mise -E macos dotfiles apply "$live_config"
 ```
 
-Spaceman reloads supported edits automatically. In v0.3.3, shortcuts are hard-coded;
-the Shortcuts settings page is a reference, not an editor. Custom aliases require
-an external hotkey tool invoking the CLI; this group does not install one or change
-the built-in bindings. See the upstream
-[configuration schema](https://github.com/anomalyco/spaceman/blob/v0.3.3/docs/configuration.md)
-and [controls](https://github.com/anomalyco/spaceman/blob/v0.3.3/docs/controls.md).
-Last synced: 2026-11-23.
+Spaceman reloads supported edits automatically. In v0.3.11, shortcuts can be
+customized through Settings or `[shortcuts]` and `[shortcuts.bindings]` in TOML.
+This source leaves built-in bindings unchanged, but enables experimental Labs:
+some add shortcuts or replace interactions such as native ⌘Tab and workspace
+swipes. Review live Lab preferences before deploying an older source, because
+omitted Lab switches revert to disabled defaults. See the upstream
+[configuration schema](https://github.com/anomalyco/spaceman/blob/v0.3.11/docs/configuration.md)
+and [controls](https://github.com/anomalyco/spaceman/blob/v0.3.11/docs/controls.md).
+Last synced: 2026-12-12.
 
 ## Upgrades
 
